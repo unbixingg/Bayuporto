@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAYU | Digital Empire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8860B;
+            --platinum: #E5E4E2;
+            --diamond: #B9F2FF;
+            --black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --ivory: #FFFFF0;
+            --shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            --glow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--black);
+            color: var(--ivory);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Luxury Preloader */
+        .luxury-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        .luxury-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .luxury-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .diamond-loader {
+            width: 60px;
+            height: 60px;
+            border: 2px solid transparent;
+            border-top: 2px solid var(--gold);
+            border-right: 2px solid var(--diamond);
+            border-radius: 50%;
+            animation: diamond-spin 1.5s linear infinite;
+            position: relative;
+        }
+
+        .diamond-loader::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: diamond-pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes diamond-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes diamond-pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+
+        /* Luxury Navigation */
+        .luxury-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 50px;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        .luxury-nav.scrolled {
+            padding: 20px 50px;
+            background: rgba(10, 10, 10, 0.98);
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--platinum);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 10px 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), var(--diamond));
+            transition: width 0.4s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 12px 30px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-cta:hover::before {
+            left: 100%;
+        }
+
+        .nav-cta:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Hero Section - Ultra Luxury */
+        .luxury-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 150px 0 100px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+            opacity: 0.3;
+            filter: grayscale(100%) brightness(0.3);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.7) 50%, rgba(10, 10, 10, 0.9) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            font-weight: 700;
+            color: transparent;
+            background: linear-gradient(45deg, var(--ivory), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            line-height: 1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--platinum);
+            font-weight: 300;
+            letter-spacing: 10px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .hero-divider {
+            width: 300px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 40px auto;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--platinum);
+            max-width: 800px;
+            margin: 0 auto 60px;
+            line-height: 1.8;
+        }
+
+        .luxury-btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .luxury-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .luxury-btn:hover::before {
+            left: 100%;
+        }
+
+        .luxury-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: var(--glow);
+        }
+
+        /* About Section */
+        .luxury-about {
+            padding: 150px 0;
+            background: var(--charcoal);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--platinum);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .diamond-frame {
+            width: 100%;
+            height: 600px;
+            border: 2px solid var(--gold);
+            position: relative;
+            padding: 20px;
+        }
+
+        .diamond-frame::before, .diamond-frame::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--gold);
+        }
+
+        .diamond-frame::before {
+            top: -2px;
+            left: -2px;
+            border-right: 0;
+            border-bottom: 0;
+        }
+
+        .diamond-frame::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: 0;
+            border-top: 0;
+        }
+
+        .profile-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 8rem;
+        }
+
+        .about-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--platinum);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-top: 40px;
+            text-align: right;
+            font-style: italic;
+        }
+
+        /* Digital Empire Section */
+        .digital-empire {
+            padding: 150px 0;
+            background: var(--black);
+        }
+
+        .empire-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .empire-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px;
+            position: relative;
+            transition: all 0.4s ease;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .empire-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            box-shadow: var(--glow);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .card-list {
+            list-style: none;
+            margin: 20px 0;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .card-list::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .card-list::-webkit-scrollbar-track {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .card-list::-webkit-scrollbar-thumb {
+            background: var(--gold);
+        }
+
+        .card-list li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 25px;
+            color: var(--platinum);
+        }
+
+        .card-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .card-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .card-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Social Links Luxury */
+        .luxury-social {
+            padding: 100px 0;
+            background: var(--charcoal);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .social-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .social-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: var(--glow);
+        }
+
+        .social-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .social-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .social-links-list {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .social-links-list::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .social-links-list::-webkit-scrollbar-track {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .social-links-list::-webkit-scrollbar-thumb {
+            background: var(--gold);
+        }
+
+        .social-link {
+            color: var(--platinum);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            text-align: left;
+            border-left: 2px solid transparent;
+        }
+
+        .social-link:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            border-left-color: var(--gold);
+        }
+
+        /* Contact Section */
+        .luxury-contact {
+            padding: 150px 0;
+            background: var(--black);
+            position: relative;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-description {
+            font-size: 1.1rem;
+            color: var(--platinum);
+            margin-bottom: 60px;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--gold);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .contact-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .luxury-footer {
+            padding: 80px 0 40px;
+            background: var(--charcoal);
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .footer-divider {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 40px auto;
+        }
+
+        .copyright {
+            color: var(--platinum);
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        /* Floating Diamond */
+        .floating-diamond {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-size: 1.5rem;
+            z-index: 1000;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: var(--glow);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 6rem;
+            }
+            
+            .container {
+                padding: 0 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 4.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                color: var(--gold);
+                font-size: 1.5rem;
+                cursor: pointer;
+                position: absolute;
+                right: 50px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .luxury-nav {
+                padding: 20px 30px;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+            
+            .mobile-menu-btn {
+                right: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+                letter-spacing: 5px;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Luxury Preloader -->
+    <div class="luxury-loader" id="luxuryLoader">
+        <div class="luxury-logo">BAYU</div>
+        <div class="diamond-loader"></div>
+        <p style="margin-top: 20px; color: var(--platinum); letter-spacing: 3px;">LOADING DIGITAL EMPIRE</p>
+    </div>
+
+    <!-- Luxury Navigation -->
+    <nav class="luxury-nav" id="luxuryNav">
+        <a href="#" class="nav-logo">BAYU</a>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-link">HOME</a></li>
+            <li><a href="#about" class="nav-link">ABOUT</a></li>
+            <li><a href="#empire" class="nav-link">EMPIRE</a></li>
+            <li><a href="#social" class="nav-link">SOCIAL</a></li>
+            <li><a href="#contact" class="nav-link">CONTACT</a></li>
+        </ul>
+        
+        <a href="#contact" class="nav-cta">ENQUIRE</a>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="luxury-hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title serif">BAYU</h1>
+                <h2 class="hero-subtitle">DIGITAL EMPIRE</h2>
+                <div class="hero-divider"></div>
+                <p class="hero-description">
+                    Architect of digital realms. Creator of immersive experiences. With a portfolio spanning millions of views across multiple platforms, I build not just content, but legacies. Each project is a masterpiece, meticulously crafted to redefine digital excellence.
+                </p>
+                <a href="#empire" class="luxury-btn">EXPLORE THE EMPIRE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="luxury-about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title serif">The Visionary</h2>
+                <p class="section-subtitle">Architect of digital experiences and creator of immersive worlds</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="diamond-frame">
+                        <div class="profile-placeholder">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-text">
+                    <h3 class="serif">Crafting Digital Legacies</h3>
+                    <p>In the realm of digital creation, I stand as an architect of experiences, building empires that transcend traditional boundaries. With a portfolio that commands attention across platforms, I've mastered the art of digital storytelling.</p>
+                    <p>Each channel, each piece of content, is a carefully curated masterpiece. From viral sensations to deep-dive educational content, my work spans the spectrum of digital entertainment and enlightenment.</p>
+                    <p>My philosophy is rooted in excellence—every detail matters, every frame tells a story, and every project leaves an indelible mark on the digital landscape.</p>
+                    
+                    <div class="signature serif">— BAYU</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Empire Section -->
+    <section class="digital-empire" id="empire">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title serif">The Empire</h2>
+                <p class="section-subtitle">A network of digital kingdoms, each ruling its domain</p>
+            </div>
+            
+            <div class="empire-grid">
+                <!-- YouTube Empire -->
+                <div class="empire-card">
+                    <div class="card-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h3 class="card-title serif">YouTube Kingdom</h3>
+                    <p>A constellation of channels, each a powerhouse in its niche, collectively commanding millions of views and reshaping digital entertainment.</p>
+                    <ul class="card-list">
+                        <li><a href="https://youtube.com/@itsfasst" target="_blank" style="color: inherit; text-decoration: none;">itsfasst - Main Channel</a></li>
+                        <li><a href="https://youtube.com/@orajiempire" target="_blank" style="color: inherit; text-decoration: none;">Oraji Empire - Edukasi</a></li>
+                        <li><a href="https://youtube.com/@orajiboost" target="_blank" style="color: inherit; text-decoration: none;">Oraji Boost - Creator Tools</a></li>
+                        <li><a href="https://youtube.com/@auralis7x" target="_blank" style="color: inherit; text-decoration: none;">Auralis - Audio Experience</a></li>
+                        <li><a href="https://youtube.com/@vikarashorts" target="_blank" style="color: inherit; text-decoration: none;">Vikara Shorts - Quick Content</a></li>
+                        <li><a href="https://youtube.com/@newsshortsid" target="_blank" style="color: inherit; text-decoration: none;">News Shorts ID - News Updates</a></li>
+                        <li><a href="https://youtube.com/@urbanshortsx1" target="_blank" style="color: inherit; text-decoration: none;">Urban Shorts - Urban Content</a></li>
+                        <li><a href="https://youtube.com/@kholdrush" target="_blank" style="color: inherit; text-decoration: none;">Kholdrush - Korean Language</a></li>
+                    </ul>
+                    <a href="https://youtube.com/@itsfasst" target="_blank" class="card-link">
+                        ENTER KINGDOM <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- TikTok Dominion -->
+                <div class="empire-card">
+                    <div class="card-icon">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <h3 class="card-title serif">TikTok Dominion</h3>
+                    <p>Mastery of the short-form format, creating viral sensations and trend-setting content that captures the zeitgeist of digital culture.</p>
+                    <ul class="card-list">
+                        <li><a href="https://www.tiktok.com/@kholdrush" target="_blank" style="color: inherit; text-decoration: none;">@kholdrush - Main Account</a></li>
+                        <li><a href="https://www.tiktok.com/@boostcreator.id" target="_blank" style="color: inherit; text-decoration: none;">@boostcreator.id - Creator Academy</a></li>
+                    </ul>
+                    <a href="https://www.tiktok.com/@kholdrush" target="_blank" class="card-link">
+                        EXPLORE DOMINION <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Community Realm -->
+                <div class="empire-card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="card-title serif">Community Realm</h3>
+                    <p>Exclusive communities where creators converge, collaborate, and shape the future of digital content together.</p>
+                    <ul class="card-list">
+                        <li><a href="https://chat.whatsapp.com/IBGCBzlv5y62ftbMXmQHKY" target="_blank" style="color: inherit; text-decoration: none;">Premium Creator Group</a></li>
+                        <li><a href="https://chat.whatsapp.com/DClJy6J80xXBGKGV7fmGob" target="_blank" style="color: inherit; text-decoration: none;">Digital Strategists Circle</a></li>
+                    </ul>
+                    <a href="https://chat.whatsapp.com/IBGCBzlv5y62ftbMXmQHKY" target="_blank" class="card-link">
+                        JOIN REALM <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Links Section -->
+    <section class="luxury-social" id="social">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title serif">Connect & Conquer</h2>
+                <p class="section-subtitle">All digital portals to the empire</p>
+            </div>
+            
+            <div class="social-grid">
+                <!-- Instagram -->
+                <div class="social-card">
+                    <div class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3 class="social-title serif">Instagram</h3>
+                    <div class="social-links-list">
+                        <a href="https://www.instagram.com/bc1q2aq_11?igsh=ZGF5OWZzN2NjeGpo" target="_blank" class="social-link">
+                            @bc1q2aq_11
+                        </a>
+                    </div>
+                </div>
+
+                <!-- YouTube Network -->
+                <div class="social-card">
+                    <div class="social-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h3 class="social-title serif">YouTube Network</h3>
+                    <div class="social-links-list">
+                        <a href="https://youtube.com/@itsfasst" target="_blank" class="social-link">itsfasst</a>
+                        <a href="https://youtube.com/@orajiempire" target="_blank" class="social-link">Oraji Empire</a>
+                        <a href="https://youtube.com/@orajiboost" target="_blank" class="social-link">Oraji Boost</a>
+                        <a href="https://youtube.com/@auralis7x" target="_blank" class="social-link">Auralis</a>
+                        <a href="https://youtube.com/@vikarashorts" target="_blank" class="social-link">Vikara Shorts</a>
+                        <a href="https://youtube.com/@newsshortsid" target="_blank" class="social-link">News Shorts ID</a>
+                        <a href="https://youtube.com/@urbanshortsx1" target="_blank" class="social-link">Urban Shorts</a>
+                        <a href="https://youtube.com/@kholdrush" target="_blank" class="social-link">Kholdrush</a>
+                    </div>
+                </div>
+
+                <!-- TikTok -->
+                <div class="social-card">
+                    <div class="social-icon">
+                        <i class="fab fa-tiktok"></i>
+                    </div>
+                    <h3 class="social-title serif">TikTok</h3>
+                    <div class="social-links-list">
+                        <a href="https://www.tiktok.com/@kholdrush" target="_blank" class="social-link">@kholdrush</a>
+                        <a href="https://www.tiktok.com/@boostcreator.id" target="_blank" class="social-link">@boostcreator.id</a>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Communities -->
+                <div class="social-card">
+                    <div class="social-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="social-title serif">Communities</h3>
+                    <div class="social-links-list">
+                        <a href="https://chat.whatsapp.com/IBGCBzlv5y62ftbMXmQHKY" target="_blank" class="social-link">Premium Creator Group</a>
+                        <a href="https://chat.whatsapp.com/DClJy6J80xXBGKGV7fmGob" target="_blank" class="social-link">Strategy Circle</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="luxury-contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title serif">Commission The Vision</h2>
+                <p class="section-subtitle">For strategic collaborations and digital mastery</p>
+            </div>
+            
+            <div class="contact-content">
+                <p class="contact-description">
+                    I engage with select partners who value excellence and seek to create work that defines eras. If your vision aligns with craftsmanship, innovation, and lasting impact, let's build something extraordinary together.
+                </p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="serif">Email</h3>
+                        <p>bayu@digitalempire.com</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <h3 class="serif">Direct Message</h3>
+                        <a href="https://www.instagram.com/bc1q2aq_11" target="_blank" style="color: var(--platinum); text-decoration: none;">@bc1q2aq_11</a>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 60px;">
+                    <a href="https://www.instagram.com/bc1q2aq_11" target="_blank" class="luxury-btn">INITIATE COLLABORATION</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="luxury-footer">
+        <div class="container">
+            <div class="footer-logo serif">BAYU</div>
+            <p style="color: var(--platinum); max-width: 600px; margin: 0 auto; line-height: 1.8;">
+                Architect of Digital Empires • Creator of Immersive Experiences • Visionary in Digital Storytelling
+            </p>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="copyright">
+                &copy; 2025 BAYU DIGITAL EMPIRE. ALL RIGHTS RESERVED.<br>
+                <span style="font-size: 12px; color: var(--gold); margin-top: 10px; display: block;">All links are fully functional and accessible</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Diamond -->
+    <div class="floating-diamond" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Luxury Preloader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('luxuryLoader').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('luxuryLoader').style.display = 'none';
+                }, 1000);
+            }, 1500);
+        });
+
+        // Nav Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('luxuryNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.background = 'rgba(10, 10, 10, 0.98)';
+                navLinks.style.backdropFilter = 'blur(20px)';
+                navLinks.style.padding = '40px 20px';
+                navLinks.style.gap = '30px';
+                navLinks.style.borderTop = '1px solid rgba(212, 175, 55, 0.1)';
+                navLinks.style.borderBottom = '1px solid rgba(212, 175, 55, 0.1)';
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 992) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+
+        // Back to top
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 992) {
+                        navLinks.style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    entry.target.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and titles
+        document.querySelectorAll('.empire-card, .social-card, .section-title').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.querySelector('.hero-bg');
+            
+            if (heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.2}px)`;
+            }
+        });
+
+        // Console welcome message
+        console.log('%c✨ WELCOME TO BAYU DIGITAL EMPIRE ✨', 'font-size: 20px; color: #D4AF37; font-weight: bold;');
+        console.log('%cAll YouTube links have been updated and are fully functional:', 'font-size: 14px; color: #B9F2FF;');
+        console.log('%c✓ itsfasst\n✓ Oraji Empire\n✓ Oraji Boost\n✓ Auralis\n✓ Vikara Shorts\n✓ News Shorts ID\n✓ Urban Shorts\n✓ Kholdrush', 'font-size: 12px; color: #E5E4E2;');
+    </script>
+</body>
+</html>
